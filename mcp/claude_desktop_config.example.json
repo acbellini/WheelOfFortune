@@ -1,0 +1,10 @@
+{
+  "//": "Add this to your Claude Desktop config (Settings → Developer → Edit Config), replacing /ABSOLUTE/PATH with the full path to this repo. Then restart Claude Desktop and ask it to 'play wheel of fortune' — the board renders right in the chat.",
+  "mcpServers": {
+    "wheel-of-fortune": {
+      "command": "npx",
+      "args": ["tsx", "mcp/server.ts"],
+      "cwd": "/ABSOLUTE/PATH/to/WheelOfFortune"
+    }
+  }
+}

@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "wheel-of-fortune": {
+      "command": "npx",
+      "args": ["tsx", "mcp/server.ts"]
+    },
     "aws": {
       "command": "uvx",
       "args": [

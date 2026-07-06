@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wheel of Fortune</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; padding: 16px; color: #1f2430; background: transparent; }
+    .wof { max-width: 620px; margin: 0 auto; }
+    .statusbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.85em; color: #566; margin-bottom: 10px; }
+    .cat { font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #2b5cff; }
+    .bank strong { color: #1f2430; }
+    .board { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: clamp(18px, 4.5vw, 30px); letter-spacing: 5px; background: #0f1b3d; color: #ffd23f; padding: 18px 14px; border-radius: 10px; text-align: center; white-space: pre-wrap; word-break: break-word; line-height: 1.5; margin: 0 0 14px; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    button { padding: 8px 14px; cursor: pointer; border: 1px solid #cfd4e0; border-radius: 6px; background: #fff; font-size: 0.9em; color: #1f2430; }
+    button:hover:not(:disabled) { background: #eef1f8; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.primary { background: #2b5cff; color: #fff; border-color: #2b5cff; font-weight: 600; }
+    .section { margin-top: 12px; }
+    .section-label { font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.6px; color: #8a90a2; margin-bottom: 5px; }
+    .letters { display: flex; flex-wrap: wrap; gap: 4px; }
+    .letter { width: 34px; height: 34px; padding: 0; font-weight: 600; }
+    .letter.vowel { background: #fff5e0; border-color: #f0d9a8; }
+    .letter.used { background: #e9ebf2; color: #b3b7c4; }
+    .solve { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+    .solve input { padding: 8px 10px; border: 1px solid #cfd4e0; border-radius: 6px; font-size: 0.9em; flex: 1; min-width: 180px; }
+    .message { margin-top: 12px; padding: 9px 11px; background: #f0f3ff; border-left: 3px solid #2b5cff; border-radius: 4px; font-size: 0.88em; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e6e8ef; }
+      .statusbar { color: #aeb4c4; }
+      .bank strong { color: #e6e8ef; }
+      button { background: #232838; color: #e6e8ef; border-color: #3a4056; }
+      button:hover:not(:disabled) { background: #2c3346; }
+      .letter.vowel { background: #3a331f; border-color: #5a4d2a; }
+      .letter.used { background: #2a2f3e; color: #6b7085; }
+      .solve input { background: #232838; color: #e6e8ef; border-color: #3a4056; }
+      .message { background: #1c2540; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root" class="wof"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

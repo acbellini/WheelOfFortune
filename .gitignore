@@ -6,3 +6,9 @@ cdk.out/
 aws-blocks/client.js
 aws-blocks/blocks.spec.json
 .bb-data/
+
+# ...but DO ship the built MCP Apps board: the stdio MCP server serves it as the
+# ui:// resource and must run without a build step (a build at launch would
+# pollute stdio). Regenerate with `npm run mcp:build`.
+!mcp/dist/
+!mcp/dist/index.html

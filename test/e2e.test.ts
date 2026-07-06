@@ -23,6 +23,11 @@ let server: ChildProcess | null = null;
 let api: typeof ApiType;
 let authApi: typeof AuthApiType;
 
+// Unique account per run — the local AuthBasic store persists between runs,
+// so a fixed username would fail signUp on the second run.
+const USER = `player-${Date.now().toString(36)}@example.com`;
+const PASS = 'WheelSpin123!';
+
 // ─── Setup (don't touch) ─────────────────────────────────────────────────────
 
 test.before(async () => {
@@ -63,8 +68,8 @@ test.after(() => {
 test('auth: sign up creates account and signs in', async () => {
   const state = await authApi.setAuthState({
     action: 'signUp',
-    username: 'player@example.com',
-    password: 'WheelSpin123!',
+    username: USER,
+    password: PASS,
   });
   assert.strictEqual(state.state, 'signedIn');
 });
@@ -78,8 +83,8 @@ test('game: unauthenticated access is rejected', async () => {
   );
   await authApi.setAuthState({
     action: 'signIn',
-    username: 'player@example.com',
-    password: 'WheelSpin123!',
+    username: USER,
+    password: PASS,
   });
 });
 

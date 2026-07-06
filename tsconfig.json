@@ -16,6 +16,8 @@
   "include": [
     "src/**/*",
     "aws-blocks/**/*",
+    "game/**/*",
+    "mcp/**/*",
     "test/**/*"
   ]
 }
